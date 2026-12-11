@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A connected graph has a vertex. Full-set domination makes the polynomial monic, so any graph with fewer than five vertices fails the divisibility condition.",
+      "clause": "finite-connected-simple-graph",
+      "conclusion": "The witnesses include one connected graph. For a factor of a disconnected graph, equation (10) puts that same irreducible factor in at least one component.",
+      "definitions": "A bijection onto the standard finite vertex type preserves adjacency, connectedness and dominating-set cardinalities.",
+      "dependencies": "This uses relabeling, the component product in equation (10) and primality of irreducibles in the rational polynomial ring.",
+      "hypotheses": "The Lean SimpleGraph type ensures undirected simple adjacency and the explicit Connected conjunct imposes connectedness.",
+      "nonvacuity": "Connected finite graphs exist, and the labeled vertex type represents connected examples of arbitrary finite size.",
+      "quantifiers": "The existential quantifier ranges over every natural vertex count and then over every simple graph on that many labeled vertices.",
+      "scope_and_credit": "The connected-graph setting comes from the paper's factor viewpoint in Section 6 and preserves its individual quintic realization question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full set passes the filter. An isolated vertex must belong to any dominating subset of a graph containing it.",
+      "clause": "dominating-subsets",
+      "conclusion": "The filtered collection consists of exactly the subsets that dominate the graph according to the manuscript definition.",
+      "definitions": "Each candidate is a finite set of vertices. The filter uses the ordinary closed-neighborhood domination criterion of Section 4.",
+      "dependencies": "Finite-set enumeration lists each subset once. The classical context supplies the decisions used by the filter.",
+      "hypotheses": "Membership in the subset satisfies the condition without requiring adjacency. Simplicity of the graph is already enforced by the graph type.",
+      "nonvacuity": "The full vertex set always supplies a dominating subset, which gives at least one monomial in the polynomial.",
+      "quantifiers": "Every vertex is tested for each vertex subset, and a vertex outside the subset must have at least one adjacent vertex in it.",
+      "scope_and_credit": "The subset criterion is the ordinary domination definition in Section 4 of Cosme-Álvarez and Zenteno's paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex set contributes the unique term of maximum degree. The empty subset is tested by the same domination filter.",
+      "clause": "ordinary-domination-polynomial",
+      "conclusion": "The resulting polynomial retains all powers of the variable and is the ordinary domination polynomial of the witness graph.",
+      "definitions": "Grouping the terms by set size gives exactly the paper's coefficient counting dominating subsets of each cardinality.",
+      "dependencies": "This relies on finite-set summation and the coefficient-preserving passage from integer counts to rational coefficients.",
+      "hypotheses": "Each exponent is a natural cardinality. The monomials are summed in the rational polynomial ring used for divisibility.",
+      "nonvacuity": "The leading coefficient is one, so the divisibility question concerns a nonzero polynomial and cannot be satisfied by dividing the zero polynomial.",
+      "quantifiers": "The sum ranges over every dominating subset, with a separate term for each subset of a given size.",
+      "scope_and_credit": "Section 4 defines the ordinary polynomial. Its convention of omitting a power of the variable during Galois computations leaves irreducible quintic divisibility equivalent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and constants cannot meet the degree and irreducibility conditions. A linear variable factor cannot alter quintic divisibility.",
+      "clause": "irreducible-rational-quintic-factor",
+      "conclusion": "The requested direction is divisibility of the domination polynomial by the irreducible quintic factor.",
+      "definitions": "The natural degree agrees with the ordinary polynomial degree for an irreducible polynomial of positive degree.",
+      "dependencies": "This uses rational polynomial degree and divisibility and the fact that irreducibles are prime in that polynomial ring.",
+      "hypotheses": "Irreducibility and divisibility are taken in the same rational polynomial ring, and the target leaves the nonzero scalar normalization free.",
+      "nonvacuity": "The paper exhibits irreducible quintic factors for connected graphs, so this part of the witness condition has known examples.",
+      "quantifiers": "One rational polynomial must simultaneously be irreducible, have degree five and divide the witness graph's polynomial.",
+      "scope_and_credit": "The eight-cycle and the graph in Remark 2 supply other quintic actions. The target addresses the Frobenius case identified in Section 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The fixed degree and separability preclude repeated roots. Automorphisms acting trivially on all the roots act trivially on the field.",
+      "clause": "splitting-field-action-on-five-roots",
+      "conclusion": "The root action is faithful and transitive, so its image has order twenty exactly when its five-point action is the required affine action.",
+      "definitions": "The polynomial Galois group is the group of automorphisms of the splitting field that fix the rational numbers.",
+      "dependencies": "The equivalence uses the faithful root action from Section 2 and the uniqueness up to conjugacy of the order-twenty subgroup on five letters.",
+      "hypotheses": "An irreducible quintic over the rationals is separable. The splitting field is generated by the five roots and has finite degree.",
+      "nonvacuity": "The natural affine action on a field of five elements has twenty distinct permutations and provides a concrete meaning for the group condition.",
+      "quantifiers": "The group is evaluated for the same existentially chosen polynomial, on the entire set of its five roots.",
+      "scope_and_credit": "The target uses the Galois group of the selected factor in the degree viewpoint of Section 6. Section 5 Question 3 concerns the splitting field of the whole polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The nonzero multiplier condition gives bijections, and allowing translation by zero includes the identity.",
+      "clause": "frobenius-affine-action",
+      "conclusion": "An order-twenty group has a unique Sylow subgroup of order five. Its action lies in that subgroup's normalizer, which consists of exactly the twenty affine permutations.",
+      "definitions": "Identifying a five-cycle with addition by one labels the five points by the elements of the field with five elements.",
+      "dependencies": "Sylow counting and the normalizer of the five-cycle subgroup justify replacing the action description by the cardinality predicate.",
+      "hypotheses": "The action comes from the separable irreducible quintic and has five points. The order criterion fixes the group size at twenty.",
+      "nonvacuity": "Every permitted multiplier and translation determines a distinct permutation. This gives twenty elements and a transitive action.",
+      "quantifiers": "The natural affine permutations range over all four nonzero multipliers and all five translations of the field.",
+      "scope_and_credit": "The affine action identifies the Frobenius entry of the authors' list on page seventeen. The cyclic and alternating entries give separate questions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3c09c35ff6f5251567c32c1be61399ca1af874cd8c3b56c8f5dad5cc51a374c5",
+  "repository": "lean4human/L4H-20261211-024751-DDEE-FrobeniusGroupOfOrderTwentyForAQuinticDominationFactor",
+  "reviewer_operation": "site-review-bkeEWeeESZcDDiOPCrqBplX4DXgFs_sZoQfqqovs8CQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The independent review checked the original unnumbered Frobenius entry in Section 6 and its definitions in Sections 2 and 4. The six anchored clauses account for the finite connected graph, dominating subsets, the ordinary polynomial, the irreducible rational quintic divisor, its splitting-field action and the affine interpretation of the order constraint. The connected-component product preserves this factor when passing to a connected witness. The known dihedral and symmetric examples and the other entries of the quintic list have their own action conditions.",
+  "source_digest": "a0626a120be8304e15c05b5747438d28f7089b68525f53919e06ddac32f7fcbc",
+  "target_id": "proposition"
+}
