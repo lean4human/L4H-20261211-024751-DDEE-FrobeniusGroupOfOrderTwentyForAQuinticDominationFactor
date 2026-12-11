@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-024751-DDEE-FrobeniusGroupOfOrderTwentyForAQuinticDominationFactor",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite connected simple graph $G$ and a polynomial $p\\in\\mathbb{Q}[X]$ that is irreducible over $\\mathbb{Q}$, has degree $5$, and divides $D(G,X)$ in $\\mathbb{Q}[X]$, such that the action of $\\operatorname{Gal}(L/\\mathbb{Q})$ on the five roots of $p$ is permutation-isomorphic to $F_{20}$ in its natural action, where $L$ is the splitting field of $p$ over $\\mathbb{Q}$?",
+          "title": "Can a quintic domination factor realize the Frobenius group of order twenty?",
+          "value": "This asks whether the Frobenius group of order twenty can occur on the roots of an irreducible quintic factor in a connected graph. It addresses one missing case in the classification of the degree-five transitive actions realized by domination factors."
+        },
+        "zh": {
+          "statement": "是否存在有限连通简单图 $G$ 和多项式 $p\\in\\mathbb{Q}[X]$，使得 $p$ 在 $\\mathbb{Q}$ 上不可约、次数为 $5$，且在 $\\mathbb{Q}[X]$ 中整除 $D(G,X)$，并且 $\\operatorname{Gal}(L/\\mathbb{Q})$ 在 $p$ 的五个根上的作用与 $F_{20}$ 的自然置换作用同构？其中 $L$ 是 $p$ 在 $\\mathbb{Q}$ 上的分裂域。",
+          "title": "支配多项式的五次因子能否实现二十阶弗罗贝尼乌斯群？",
+          "value": "本题考察连通图的支配多项式中，是否有不可约五次因子的根实现二十阶弗罗贝尼乌斯群的作用。这个情形是支配多项式因子的五点传递作用分类中的一个空缺。"
+        }
+      },
+      "source": {
+        "authors": [
+          "José Luis Cosme-Álvarez",
+          "Adrián Zenteno"
+        ],
+        "locator": "Section 6, pages 16 and 17, in the discussion of quintic factors after Proposition 6.3. The list of unrealized groups is on page 17.",
+        "path": "README.md",
+        "prior_credit": "Cosme-Álvarez and Zenteno list this unresolved quintic factor case. They give other quintic factor realizations using the eight-cycle and the graph in Remark 2.",
+        "revision": "dbf35078b93b5efab45f1c3373d3d8095b4c4a00",
+        "sha256": "a0626a120be8304e15c05b5747438d28f7089b68525f53919e06ddac32f7fcbc"
+      },
+      "state": "preparing",
+      "target_digest": "73a789ba0fab202277967ec03c926acab51315ce80ee383272cbce1fd0302493"
+    }
+  }
 }
