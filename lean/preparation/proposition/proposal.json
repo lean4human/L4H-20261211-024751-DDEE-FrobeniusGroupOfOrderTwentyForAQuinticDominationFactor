@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a finite connected simple graph $G$",
+      "id": "finite-connected-simple-graph",
+      "lean_fragment": "∃ (n : ℕ) (G : SimpleGraph (Fin n)) (p : Polynomial ℚ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $S\\subseteq V(G)$ dominates $G$ if each vertex outside $S$ has a neighbor in $S$.",
+      "id": "dominating-subsets",
+      "lean_fragment": "let dominatingSets := (Finset.univ : Finset (Finset (Fin n))).filter\n        (fun S => ∀ v : Fin n, v ∈ S ∨ ∃ w ∈ S, G.Adj v w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ordinary domination polynomial is $D(G,X)=\\sum_{S\\subseteq V(G),\\ S\\ \\mathrm{dominates}\\ G}X^{|S|}$.",
+      "id": "ordinary-domination-polynomial",
+      "lean_fragment": "let dominationPolynomial := dominatingSets.sum\n        (fun S => (Polynomial.X : Polynomial ℚ) ^ S.card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and a polynomial $p\\in\\mathbb{Q}[X]$ that is irreducible over $\\mathbb{Q}$, has degree $5$, and divides $D(G,X)$ in $\\mathbb{Q}[X]$",
+      "id": "irreducible-rational-quintic-factor",
+      "lean_fragment": "G.Connected ∧ Irreducible p ∧ p.natDegree = 5 ∧\n        p ∣ dominationPolynomial",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that the action of $\\operatorname{Gal}(L/\\mathbb{Q})$ on the five roots of $p$ is permutation-isomorphic to $F_{20}$ in its natural action, where $L$ is the splitting field of $p$ over $\\mathbb{Q}$?",
+      "id": "splitting-field-action-on-five-roots",
+      "lean_fragment": "p ∣ dominationPolynomial ∧ Nat.card p.Gal = 20",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Frobenius group $F_{20}=\\operatorname{AGL}(1,\\mathbb{F}_{5})$ acts on $\\mathbb{F}_{5}$ by the permutations $t\\mapsto at+b$, with $a\\in\\mathbb{F}_{5}^{\\times}$ and $b\\in\\mathbb{F}_{5}$.",
+      "id": "frobenius-affine-action",
+      "lean_fragment": "p.natDegree = 5 ∧\n        p ∣ dominationPolynomial ∧ Nat.card p.Gal = 20",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dbf35078b93b5efab45f1c3373d3d8095b4c4a00",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks for a connected finite simple graph and an irreducible rational quintic divisor of its ordinary domination polynomial. The order of the divisor's splitting-field Galois group specifies the required affine action on five roots.",
+      "credit": "José Luis Cosme-Álvarez and Adrián Zenteno identify the unresolved case after Proposition 6.3. Their paper gives the symmetric example from the eight-cycle and the dihedral example in Remark 2.",
+      "motivation": "The paper exhibits the symmetric and dihedral actions on five roots. This question asks whether the Frobenius action of order twenty also occurs for an irreducible quintic factor of a domination polynomial.",
+      "statement": "Does there exist a finite connected simple graph $G$ and a polynomial $p\\in\\mathbb{Q}[X]$ that is irreducible over $\\mathbb{Q}$, has degree $5$, and divides $D(G,X)$ in $\\mathbb{Q}[X]$, such that the action of $\\operatorname{Gal}(L/\\mathbb{Q})$ on the five roots of $p$ is permutation-isomorphic to $F_{20}$ in its natural action, where $L$ is the splitting field of $p$ over $\\mathbb{Q}$?",
+      "title": "Can a quintic domination factor realize the Frobenius group of order twenty?"
+    },
+    "zh": {
+      "contribution": "形式化目标要求给出有限连通简单图及其普通支配多项式的一个有理不可约五次因子。该因子分裂域的伽罗瓦群阶数刻画所要求的五点仿射作用。",
+      "credit": "何塞·路易斯·科斯梅-阿尔瓦雷斯与阿德里安·森特诺在命题 6.3 后列出这一开放情形。原论文用八边形循环图给出对称群实例，并在注记 2 给出二面体群实例。",
+      "motivation": "原论文给出了五个根上的对称群与二面体群作用的实例。本题追问支配多项式的不可约五次因子能否实现二十阶弗罗贝尼乌斯群的五点作用。",
+      "statement": "是否存在有限连通简单图 $G$ 和多项式 $p\\in\\mathbb{Q}[X]$，使得 $p$ 在 $\\mathbb{Q}$ 上不可约、次数为 $5$，且在 $\\mathbb{Q}[X]$ 中整除 $D(G,X)$，并且 $\\operatorname{Gal}(L/\\mathbb{Q})$ 在 $p$ 的五个根上的作用与 $F_{20}$ 的自然置换作用同构？其中 $L$ 是 $p$ 在 $\\mathbb{Q}$ 上的分裂域。",
+      "title": "支配多项式的五次因子能否实现二十阶弗罗贝尼乌斯群？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-024751-DDEE-FrobeniusGroupOfOrderTwentyForAQuinticDominationFactor",
+  "review_scope": {
+    "boundary_cases": "The full vertex set gives the leading monomial. Graphs with fewer than five vertices cannot satisfy the degree and divisibility conditions. Nonzero rational multiples of a factor have the same divisibility status and roots.",
+    "correspondence": {
+      "conclusion": "The splitting-field group of the irreducible factor must act on its five roots as the affine group of a field with five elements acts on that field.",
+      "correspondence": "Relabeling represents finite graphs on initial segments of the natural numbers. Rational irreducibility and the degree make the root action faithful and transitive. Every order-twenty subgroup of the symmetric group on five letters is conjugate to the affine subgroup.",
+      "definitions": "Section 4 defines domination by a neighbor for each vertex outside the subset and weights the subsets by cardinality. Section 2 defines the faithful Galois action on the roots in the splitting field.",
+      "hypotheses": "The witnesses are a finite connected simple graph and a polynomial over the rationals that is irreducible of degree five and divides the graph's ordinary domination polynomial.",
+      "reviewer": "site-review-bkeEWeeESZcDDiOPCrqBplX4DXgFs_sZoQfqqovs8CQ",
+      "scope": "This is the unnumbered Frobenius quintic case after Proposition 6.3. The two other quintic actions in the same sentence, and Question 3 about Galois groups of entire polynomials, have separate mathematical scopes.",
+      "source_statement": "Section 6 of the fixed version reports the Frobenius group of order twenty among three still unrealized transitive quintic groups. The target poses its realization as a separate existential question."
+    },
+    "dependencies": "The correspondence uses the connected-component product in equation (10), primality of an irreducible rational polynomial, separability over the rationals and the normalizer of a five-cycle subgroup. The frozen target imports Mathlib.",
+    "domains": "The graph is finite, simple and connected. Polynomial coefficients, divisibility and the base of the splitting field are rational. The permutation set consists of the five distinct roots.",
+    "nonvacuity": "The graph witnesses range over a nonempty class. The authors give connected examples in which an irreducible quintic divisor has other transitive actions. The required affine action still imposes a separate condition.",
+    "preparer": "site-publication-dbf35078b93b5efab45f1c3373d3d8095b4c4a00",
+    "reviewer": "site-review-bkeEWeeESZcDDiOPCrqBplX4DXgFs_sZoQfqqovs8CQ",
+    "source_sha256": "a0626a120be8304e15c05b5747438d28f7089b68525f53919e06ddac32f7fcbc",
+    "target_digest": "73a789ba0fab202277967ec03c926acab51315ce80ee383272cbce1fd0302493"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "José Luis Cosme-Álvarez",
+      "Adrián Zenteno"
+    ],
+    "locator": "Section 6, pages 16 and 17, in the discussion of quintic factors after Proposition 6.3. The list of unrealized groups is on page 17.",
+    "path": "README.md",
+    "prior_credit": "Cosme-Álvarez and Zenteno list this unresolved quintic factor case. They give other quintic factor realizations using the eight-cycle and the graph in Remark 2.",
+    "revision": "dbf35078b93b5efab45f1c3373d3d8095b4c4a00",
+    "sha256": "a0626a120be8304e15c05b5747438d28f7089b68525f53919e06ddac32f7fcbc"
+  },
+  "source_digest": "a0626a120be8304e15c05b5747438d28f7089b68525f53919e06ddac32f7fcbc",
+  "sources": {
+    "README.md": {
+      "sha256": "a0626a120be8304e15c05b5747438d28f7089b68525f53919e06ddac32f7fcbc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (p : Polynomial ℚ),\n      let dominatingSets := (Finset.univ : Finset (Finset (Fin n))).filter\n        (fun S => ∀ v : Fin n, v ∈ S ∨ ∃ w ∈ S, G.Adj v w)\n      let dominationPolynomial := dominatingSets.sum\n        (fun S => (Polynomial.X : Polynomial ℚ) ^ S.card)\n      G.Connected ∧ Irreducible p ∧ p.natDegree = 5 ∧\n        p ∣ dominationPolynomial ∧ Nat.card p.Gal = 20\n",
+    "state": "preparing",
+    "target_digest": "73a789ba0fab202277967ec03c926acab51315ce80ee383272cbce1fd0302493"
+  },
+  "target_id": "proposition"
+}
