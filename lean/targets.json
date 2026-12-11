@@ -24,6 +24,30 @@
           "value": "本题考察连通图的支配多项式中，是否有不可约五次因子的根实现二十阶弗罗贝尼乌斯群的作用。这个情形是支配多项式因子的五点传递作用分类中的一个空缺。"
         }
       },
+      "review": {
+        "boundary_cases": "The full vertex set gives the leading monomial. Graphs with fewer than five vertices cannot satisfy the degree and divisibility conditions. Nonzero rational multiples of a factor have the same divisibility status and roots.",
+        "correspondence": {
+          "conclusion": "The splitting-field group of the irreducible factor must act on its five roots as the affine group of a field with five elements acts on that field.",
+          "correspondence": "Relabeling represents finite graphs on initial segments of the natural numbers. Rational irreducibility and the degree make the root action faithful and transitive. Every order-twenty subgroup of the symmetric group on five letters is conjugate to the affine subgroup.",
+          "definitions": "Section 4 defines domination by a neighbor for each vertex outside the subset and weights the subsets by cardinality. Section 2 defines the faithful Galois action on the roots in the splitting field.",
+          "hypotheses": "The witnesses are a finite connected simple graph and a polynomial over the rationals that is irreducible of degree five and divides the graph's ordinary domination polynomial.",
+          "reviewer": "site-review-bkeEWeeESZcDDiOPCrqBplX4DXgFs_sZoQfqqovs8CQ",
+          "scope": "This is the unnumbered Frobenius quintic case after Proposition 6.3. The two other quintic actions in the same sentence, and Question 3 about Galois groups of entire polynomials, have separate mathematical scopes.",
+          "source_statement": "Section 6 of the fixed version reports the Frobenius group of order twenty among three still unrealized transitive quintic groups. The target poses its realization as a separate existential question."
+        },
+        "dependencies": "The correspondence uses the connected-component product in equation (10), primality of an irreducible rational polynomial, separability over the rationals and the normalizer of a five-cycle subgroup. The frozen target imports Mathlib.",
+        "domains": "The graph is finite, simple and connected. Polynomial coefficients, divisibility and the base of the splitting field are rational. The permutation set consists of the five distinct roots.",
+        "evidence": {
+          "audit_sha256": "1cad54fa18ee8f6aee4d3ddf7d51b6c2af9005cb60ebaad202d218ecde866dd4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3c09c35ff6f5251567c32c1be61399ca1af874cd8c3b56c8f5dad5cc51a374c5"
+        },
+        "nonvacuity": "The graph witnesses range over a nonempty class. The authors give connected examples in which an irreducible quintic divisor has other transitive actions. The required affine action still imposes a separate condition.",
+        "preparer": "site-publication-dbf35078b93b5efab45f1c3373d3d8095b4c4a00",
+        "reviewer": "site-review-bkeEWeeESZcDDiOPCrqBplX4DXgFs_sZoQfqqovs8CQ",
+        "source_sha256": "a0626a120be8304e15c05b5747438d28f7089b68525f53919e06ddac32f7fcbc",
+        "target_digest": "73a789ba0fab202277967ec03c926acab51315ce80ee383272cbce1fd0302493"
+      },
       "source": {
         "authors": [
           "José Luis Cosme-Álvarez",
@@ -35,7 +59,7 @@
         "revision": "dbf35078b93b5efab45f1c3373d3d8095b4c4a00",
         "sha256": "a0626a120be8304e15c05b5747438d28f7089b68525f53919e06ddac32f7fcbc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "73a789ba0fab202277967ec03c926acab51315ce80ee383272cbce1fd0302493"
     }
   }
